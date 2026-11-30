@@ -28,5 +28,29 @@
             android:exported="false"
             android:label="Настройка"
             android:screenOrientation="portrait" />
+        <!-- Frend Connect: голосовые команды этого приложения для ассистента Frend -->
+        <activity
+            android:name=".FrendConnectActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.frend.action.COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.frend.capabilities" android:value='[{"command":"open","title":"Открыть пульт","ui":true,"phrases":["открой пульт","открой пульт телекарты","пульт от приставки"]},{"command":"fast_search","title":"Быстрый поиск кнопок пульта","ui":true,"phrases":["быстрый поиск кнопок пульта","найди коды пульта"]},{"command":"setup","title":"Настройка пульта","ui":true,"phrases":["настрой пульт","настройка пульта"]},{"command":"power","title":"Включить/выключить приставку","ui":false,"phrases":["включи приставку","выключи приставку","включи телевизор","выключи телевизор","пульт питание"]},{"command":"volume_up","title":"Громче на приставке","ui":false,"phrases":["громче на приставке","пульт громче","прибавь звук на телевизоре","телевизор громче"]},{"command":"volume_down","title":"Тише на приставке","ui":false,"phrases":["тише на приставке","пульт тише","убавь звук на телевизоре","телевизор тише"]},{"command":"mute","title":"Без звука на приставке","ui":false,"phrases":["выключи звук на приставке","пульт без звука","телевизор без звука"]},{"command":"channel_up","title":"Следующий канал","ui":false,"phrases":["следующий канал","канал вперед","пульт канал плюс"]},{"command":"channel_down","title":"Предыдущий канал","ui":false,"phrases":["предыдущий канал","канал назад","пульт канал минус"]},{"command":"channel","title":"Включить канал по номеру","ui":false,"phrases":["включи канал {number}","канал {number}","переключи на канал {number}","переключи канал на {number}"],"args":["number"]},{"command":"key","title":"Нажать кнопку пульта","ui":false,"phrases":["нажми на пульте {key}","пульт {key}","кнопка пульта {key}"],"args":["key"]}]' />
+            <meta-data android:name="com.frend.about" android:value="Пульт для спутниковой приставки Телекарта EVO 09 HD через ИК-порт телефона: кнопки, каналы, громкость." />
+        </activity>
+
+        <receiver
+            android:name=".FrendConnectReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.frend.action.COMMAND" />
+            </intent-filter>
+            <meta-data android:name="com.frend.capabilities" android:value='[{"command":"open","title":"Открыть пульт","ui":true,"phrases":["открой пульт","открой пульт телекарты","пульт от приставки"]},{"command":"fast_search","title":"Быстрый поиск кнопок пульта","ui":true,"phrases":["быстрый поиск кнопок пульта","найди коды пульта"]},{"command":"setup","title":"Настройка пульта","ui":true,"phrases":["настрой пульт","настройка пульта"]},{"command":"power","title":"Включить/выключить приставку","ui":false,"phrases":["включи приставку","выключи приставку","включи телевизор","выключи телевизор","пульт питание"]},{"command":"volume_up","title":"Громче на приставке","ui":false,"phrases":["громче на приставке","пульт громче","прибавь звук на телевизоре","телевизор громче"]},{"command":"volume_down","title":"Тише на приставке","ui":false,"phrases":["тише на приставке","пульт тише","убавь звук на телевизоре","телевизор тише"]},{"command":"mute","title":"Без звука на приставке","ui":false,"phrases":["выключи звук на приставке","пульт без звука","телевизор без звука"]},{"command":"channel_up","title":"Следующий канал","ui":false,"phrases":["следующий канал","канал вперед","пульт канал плюс"]},{"command":"channel_down","title":"Предыдущий канал","ui":false,"phrases":["предыдущий канал","канал назад","пульт канал минус"]},{"command":"channel","title":"Включить канал по номеру","ui":false,"phrases":["включи канал {number}","канал {number}","переключи на канал {number}","переключи канал на {number}"],"args":["number"]},{"command":"key","title":"Нажать кнопку пульта","ui":false,"phrases":["нажми на пульте {key}","пульт {key}","кнопка пульта {key}"],"args":["key"]}]' />
+            <meta-data android:name="com.frend.about" android:value="Пульт для спутниковой приставки Телекарта EVO 09 HD через ИК-порт телефона: кнопки, каналы, громкость." />
+        </receiver>
     </application>
 </manifest>
